@@ -82,9 +82,13 @@
     protonVpn = true;
   };
 
-  networking.nameservers = lib.mkBefore [
-    "192.168.178.37"
-  ];
+  networking = {
+    interfaces.enp5s0.wakeOnLan.enable = true;
+
+    nameservers = lib.mkBefore [
+      "192.168.178.37"
+    ];
+  };
 
   services.ollama = {
     enable = true;
