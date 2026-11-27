@@ -21,7 +21,6 @@
   lib,
   inputs,
   common,
-  patchedPkgs,
   ...
 }:
 let
@@ -71,7 +70,7 @@ in
       grim
       cliphist
       brightnessctl
-      patchedPkgs.config-store
+      config-store
       inputs.hyprland-preview-share-picker.packages.${pkgs.stdenv.hostPlatform.system}.default
       (pkgs.writeShellScriptBin "dpms-toggle" (
         builtins.readFile ../../resources/hypr/scripts/dpms-toggle.sh

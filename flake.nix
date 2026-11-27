@@ -4,10 +4,12 @@
   nixConfig = {
     extra-substituters = [
       "https://hyprland.cachix.org"
+      "https://cache.nixos-cuda.org"
       "http://nix101-3:5000"
     ];
     extra-trusted-public-keys = [
       "hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc="
+      "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M="
       "nix101-3-cache:0nzU602c7kLvJcWd1npOYUVqCg7fuBjfFhEMukFGjOo="
     ];
   };
@@ -121,39 +123,6 @@
         catppuccin = import ./resources/palettes/catppuccin.nix;
       };
 
-      # HACK: until PRs are merged / in unstable
-      patchedNixpkgs =
-        let
-          pkgs = nixpkgs.legacyPackages.x86_64-linux;
-        in
-        pkgs.applyPatches {
-          name = "nixpkgs-config-store-1.0.1";
-          src = nixpkgs;
-          patches = [
-            (pkgs.fetchpatch {
-              url = "https://github.com/NixOS/nixpkgs/pull/585070.patch";
-              hash = "sha256-l70Q+0PvdVokWfpqJEkghuusIJjEI1rGderRmHAysjM=";
-            })
-            (pkgs.fetchpatch {
-              url = "https://github.com/NixOS/nixpkgs/pull/584290.patch";
-              hash = "sha256-66Ybt81Sx12ZCKwtqKqrYvpVN3c3ejubsR4XR5CEfpU=";
-            })
-            (pkgs.fetchpatch {
-              url = "https://github.com/NixOS/nixpkgs/pull/584283.patch";
-              hash = "sha256-+qQ3o+aJenYyO0BFNt4+Fhqsh2uU9eClgCdZOXwKSGg=";
-            })
-            (pkgs.fetchpatch {
-              url = "https://github.com/NixOS/nixpkgs/pull/588643.patch";
-              hash = "sha256-FoBzVKU3qjWmnqmY0QYwilpn+0NjuwDppdCTBM9uOMs=";
-            })
-          ];
-        };
-
-      patchedPkgs = import patchedNixpkgs {
-        system = "x86_64-linux";
-        config.allowUnfree = true;
-      };
-
       mkSystem =
         {
           host,
@@ -165,7 +134,6 @@
               inputs
               palettes
               common
-              patchedPkgs
               ;
           };
 
@@ -185,7 +153,6 @@
                     inputs
                     palettes
                     common
-                    patchedPkgs
                     ;
                 };
                 sharedModules = [
