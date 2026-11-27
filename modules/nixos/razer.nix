@@ -1,5 +1,4 @@
 {
-  pkgs,
   common,
   ...
 }@args:
@@ -8,8 +7,4 @@ common.mkSimpleConfigModule "razer" {
     enable = true;
     users = [ "david" ];
   };
-
-  environment.systemPackages = with pkgs; [
-    polychromatic
-  ];
 } args
