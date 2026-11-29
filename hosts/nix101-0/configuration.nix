@@ -80,6 +80,7 @@
   network-config = {
     enable = true;
     protonVpn = true;
+    tailscale = true;
   };
 
   networking = {

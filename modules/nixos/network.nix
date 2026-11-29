@@ -66,6 +66,7 @@
         };
       };
 
+      # TODO: split tunneling for syncthing and other local services
       services.tailscale = {
         enable = true;
         openFirewall = true;
