@@ -48,7 +48,7 @@ local function set_dpi()
 	hl.exec_cmd(
 		"busctl call --user org.razer /org/razer/device/"
 			.. mouse_serial
-			.. " razer.device.dpi setDPI qq $(config-store toggle dpi) $(config-store get dpi)"
+			.. " razer.device.dpi setDPI qq $(config-store toggle dpi) $(config-store get dpi --value-only)"
 	)
 end
 
