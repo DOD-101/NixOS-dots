@@ -1,6 +1,7 @@
 {
   config,
   common,
+  lib,
   ...
 }@args:
 # If vesktop breaks:
@@ -15,13 +16,38 @@ common.mkSimpleConfigModule "vesktop" {
     enable = true;
 
     settings = {
-      minimizeToTray = false;
-      tray = false;
+      appBadge = true;
+      arRPC = true;
+      autoStartMinimized = false;
       checkUpdates = false;
+      clickTrayToShowHide = false;
+      disableMinSize = false;
+      disableSmoothScroll = false;
+      discordBranch = "stable";
+      enableMenu = false;
+      enableRoundedCorners = true;
+      enableShadow = true;
+      enableSplashScreen = true;
+      enableTaskbarFlashing = false;
       hardwareAcceleration = true;
-      splashTheming = true;
-      splashColor = config.theme.color.foreground;
+      hardwareVideoAcceleration = true;
+      hardwareVideoEncoding = true;
+      minimizeToTray = false;
+      nativeTitleBar = false;
+      openLinksWithElectron = false;
+      spellCheckLanguages = [
+        "en-US"
+        "en"
+        "de"
+      ];
       splashBackground = config.theme.color.background;
+      splashColor = config.theme.color.foreground;
+      splashPixelated = false;
+      splashTheming = true;
+      staticTitle = false;
+      transparencyOption = "none";
+      tray = false;
+      webRTCIPHandlingPolicy = "default";
     };
 
     vencord = {
@@ -62,4 +88,7 @@ common.mkSimpleConfigModule "vesktop" {
       };
     };
   };
+
+  # since
+  home.file."${config.xdg.configHome}/vesktop/settings.json".force = lib.mkForce true;
 } args
