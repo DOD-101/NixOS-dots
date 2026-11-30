@@ -34,12 +34,18 @@ in
             commandline -a ' & disown'
           end
         '';
+        __sudo_command = ''
+          commandline -p 'sudo '
+        '';
       };
       interactiveShellInit = ''
         fish_vi_key_bindings
 
         bind -M insert \cd __disown_last_command
         bind -M default \cd __disown_last_command
+
+        bind -M insert \cs __sudo_command
+        bind -M default \cs __sudo_command
 
         set -U fish_greeting
 
