@@ -51,12 +51,33 @@ in
             devices = v.devices;
           }
         ) (lib.attrsets.filterAttrs (k: v: v.enable) cfg.folders);
-        devices = lib.filterAttrs (k: _: k != osConfig.networking.hostName) {
-          "nix101-0".id = "LC766C6-2Y2VVNG-AUDHDYN-AVXENF6-7ANCOXZ-QPSJM5H-CB6SLP2-YM7CKAE";
-          "nix101-1".id = "I4N7SM3-CJRDFQB-44ETP7M-P3RLANS-DDZJSHJ-JEPEDUR-EEAU3LO-RMOTWAB";
-          "nix101-3".id = "OJV7KN6-DU3PDZL-OQEV7OY-S45HTTS-OLBJQL2-GI4U6YT-IFB5TI7-VMGJBQS";
-          "android101-2".id = "4UAQP4D-Z2VXHW4-6QBVVMH-MSZ72JH-XQ5BEHO-R4NPNSV-F3XNBBZ-HVQSUAY"; # non-declarative
+        devices =
+          let
+            mkDevice = host: id: {
+              "${host}" = {
+                inherit id;
+                addresses = [
+                  "tcp://${host}:22000"
+                  "dynamic"
+                ];
+              };
+            };
+          in
+          lib.filterAttrs (k: _: k != osConfig.networking.hostName) (
+            lib.mergeAttrsList [
+              (mkDevice "nix101-0" "LC766C6-2Y2VVNG-AUDHDYN-AVXENF6-7ANCOXZ-QPSJM5H-CB6SLP2-YM7CKAE")
+              (mkDevice "nix101-1" "I4N7SM3-CJRDFQB-44ETP7M-P3RLANS-DDZJSHJ-JEPEDUR-EEAU3LO-RMOTWAB")
+              (mkDevice "nix101-3" "OJV7KN6-DU3PDZL-OQEV7OY-S45HTTS-OLBJQL2-GI4U6YT-IFB5TI7-VMGJBQS")
+              {
+                "android101-2".id = "4UAQP4D-Z2VXHW4-6QBVVMH-MSZ72JH-XQ5BEHO-R4NPNSV-F3XNBBZ-HVQSUAY"; # non-declarative
+                # not using mkDevice because it has no hostname (because android)
+              }
+            ]
+          );
+        options = {
+          localAnnounceEnabled = true;
         };
+
       } cfg.settings;
     };
 

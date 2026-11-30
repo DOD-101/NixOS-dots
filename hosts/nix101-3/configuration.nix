@@ -119,10 +119,19 @@
       ];
     };
   };
-
-  networking.networkmanager = {
-    enable = true;
-    dns = "none";
+  networking = {
+    networkmanager = {
+      enable = true;
+      dns = "none";
+    };
+    firewall = {
+      # syncthing ports
+      allowedTCPPorts = [ 22000 ];
+      allowedUDPPorts = [
+        22000
+        21027
+      ];
+    };
   };
 
   # Use default config
