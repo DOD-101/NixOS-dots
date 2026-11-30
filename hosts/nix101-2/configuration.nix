@@ -64,10 +64,6 @@
   environment.systemPackages = with pkgs; [
     vim
     git
-    stow
-    gccgo14
-    gnumake42
-    iw
   ];
 
   # Enable the OpenSSH daemon.

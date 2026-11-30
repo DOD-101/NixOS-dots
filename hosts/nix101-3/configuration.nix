@@ -54,9 +54,6 @@
     HandleLidSwitchDocked = "ignore";
   };
 
-  # Enable config modules
-  sound-config.enable = true;
-
   programs.dconf.enable = true;
 
   users.users.server = {
@@ -74,13 +71,8 @@
   environment.systemPackages = with pkgs; [
     vim
     git
-    stow
-    gccgo14
-    gnumake42
-    iw
   ];
 
-  # Enable the OpenSSH daemon.
   services.openssh = {
     enable = true;
     ports = [ 22 ];
@@ -91,34 +83,6 @@
     };
   };
 
-  # duck dns update entry
-  # NOTE: You MUST create the script see https://duckdns.org for this
-  systemd = {
-    timers."duck-dns" = {
-      enable = false;
-      wantedBy = [ "timers.target" ];
-      timerConfig = {
-        OnBootSec = "1m";
-        OnUnitActiveSec = "1m";
-        Unit = "duck-dns.service";
-      };
-    };
-
-    services."duck-dns" = {
-      enable = false;
-      serviceConfig = {
-        Type = "oneshot";
-        User = "server";
-        ExecStart = "${pkgs.bash}/bin/bash /home/server/duckdns.sh";
-      };
-
-      path = with pkgs; [
-        curl
-        bash
-        coreutils
-      ];
-    };
-  };
   networking = {
     networkmanager = {
       enable = true;

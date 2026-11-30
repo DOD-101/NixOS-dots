@@ -141,10 +141,6 @@
   environment.systemPackages = with pkgs; [
     vim
     git
-    gccgo14
-    gnumake42
-    go
-    iw
     wl-clipboard
     sops
   ];
