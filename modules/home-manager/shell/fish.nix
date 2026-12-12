@@ -34,9 +34,27 @@ in
             commandline -a ' & disown'
           end
         '';
-        __sudo_command = ''
-          commandline -p 'sudo '
+        __toggle_prefix = ''
+          set -l prefix $argv[1]
+          set -l cmd (commandline)
+          set -l indent (string match -r "^[[:space:]]*" -- "$cmd")
+          set -l rest (string sub -s (math (string length -- "$indent") + 1) -- "$cmd")
+          if string match -q -- "$prefix*" "$cmd"
+            set cmd (string sub -s (math (string length -- $prefix) + 1) -- "$cmd")
+          else if string match -q -- "$prefix*" "$rest"
+            set rest (string sub -s (math (string length -- $prefix) + 1) -- "$rest")
+            set cmd "$indent$rest"
+          else
+            set cmd "$indent$prefix$rest"
+          end
+          commandline -r -- "$cmd"
+          commandline -f end-of-line
         '';
+
+        __sudo_command = "__toggle_prefix 'sudo '";
+        # the space before the command hides it from history
+        __hide_command = "__toggle_prefix ' '";
+
       };
       interactiveShellInit = ''
         fish_vi_key_bindings
@@ -46,6 +64,9 @@ in
 
         bind -M insert \cs __sudo_command
         bind -M default \cs __sudo_command
+
+        bind -M insert \ch __hide_command
+        bind -M default \ch __hide_command
 
         set -U fish_greeting
 
