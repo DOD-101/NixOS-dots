@@ -96,12 +96,13 @@ let
       ];
     };
 
-  # Creates a SCSS option that combines generated color variables
-  # from `config.theme.color` with raw SCSS content.
+  # Creates a SCSS option that combines generated variables from
+  # `config.theme.color`, `config.theme.fonts` and optional extra variables
+  # with raw SCSS content.
   #
   # See also: `mkFileOption`
-  mkScssOption =
-    mkOptionInputs:
+  mkScssOptionWith =
+    extraVars: mkOptionInputs:
     (mkFileOption (
       mkOptionInputs
       // {
@@ -111,14 +112,18 @@ let
             raw = if pre ? source then builtins.readFile pre.source else pre.text;
             colors = toScssVars config.theme.color "";
             fonts = toScssVars config.theme.fonts "";
+            extra = toScssVars extraVars "";
           in
           lib.concatLines [
             colors
             fonts
+            extra
             raw
           ];
       }
     ));
+
+  mkScssOption = mkScssOptionWith { };
 in
 {
   options.theme = rec {
@@ -259,8 +264,17 @@ in
     };
 
     zen-browser = {
-      userChrome = lib.mkOption { type = lib.types.str; };
-      userContent = lib.mkOption { type = lib.types.str; };
+      scssVariables = lib.mkOption {
+        type = lib.types.attrs;
+        default = { };
+        description = "Extra SCSS variables for Zen browser stylesheets";
+      };
+      userChrome = mkScssOptionWith config.theme.zen-browser.scssVariables {
+        default.source = ../resources/zen-browser/userChrome.scss;
+      };
+      userContent = mkScssOptionWith config.theme.zen-browser.scssVariables {
+        default.source = ../resources/zen-browser/userContent.scss;
+      };
       zen-logo = lib.mkOption { type = lib.types.attrs; };
       darkreader-theme = lib.mkOption { type = lib.types.attrs; };
       vimium-css = lib.mkOption { type = lib.types.str; };

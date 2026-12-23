@@ -1,0 +1,169 @@
+$accent: $blue !default;
+$surface-deep: $black !default;
+$surface-subtle: $black !default;
+$surface-base: $black !default;
+$surface-strong: $bright-black !default;
+
+/* Common variables affecting all pages */
+@-moz-document url-prefix("about:") {
+  :root {
+    --in-content-page-color: #{$foreground} !important;
+    --color-accent-primary: #{$accent} !important;
+    --color-accent-primary-hover: #{$accent} !important;
+    --color-accent-primary-active: #{$accent} !important;
+    background-color: $background !important;
+    --in-content-page-background: #{$background} !important;
+    --background-color-canvas: #{$background} !important;
+  }
+
+  input {
+    background-color: $surface-base !important;
+  }
+}
+
+/* Variables and styles specific to about:newtab and about:home */
+@-moz-document url("about:newtab"), url("about:home") {
+
+  :root {
+    --newtab-background-color: #{$background} !important;
+    --newtab-background-color-secondary: #{$surface-base} !important;
+    --newtab-element-hover-color: #{$surface-base} !important;
+    --newtab-text-primary-color: #{$foreground} !important;
+    --newtab-wordmark-color: #{$foreground} !important;
+    --newtab-primary-action-background: #{$accent} !important;
+  }
+
+  .icon {
+    color: $accent !important;
+  }
+
+  .search-wrapper .logo-and-wordmark .logo {
+    display: inline-block !important;
+    height: 82px !important;
+    width: 82px !important;
+    background-size: 82px !important;
+  }
+
+  @media (max-width: 609px) {
+    .search-wrapper .logo-and-wordmark .logo {
+      background-size: 64px !important;
+      height: 64px !important;
+      width: 64px !important;
+    }
+  }
+
+  .card-outer:is(:hover, :focus, .active):not(.placeholder) .card-title {
+    color: $accent !important;
+  }
+
+  .top-site-outer .search-topsite {
+    background-color: $accent !important;
+  }
+
+  .compact-cards .card-outer .card-context .card-context-icon.icon-download {
+    fill: $green !important;
+  }
+}
+
+/* Variables and styles specific to about:preferences */
+@-moz-document url-prefix("about:preferences") {
+  :root {
+    --zen-colors-tertiary: #{$surface-subtle} !important;
+    --in-content-page-background: #{$surface-deep} !important;
+    --background-color-canvas: #{$surface-deep} !important;
+    --in-content-text-color: #{$foreground} !important;
+    --link-color: #{$accent} !important;
+    --link-color-hover: #{$accent} !important;
+    --zen-colors-primary: #{$surface-base} !important;
+    --in-content-box-background: #{$surface-base} !important;
+    --zen-primary-color: #{$accent} !important;
+    background-color: $surface-deep !important;
+  }
+
+  groupbox , moz-card{
+    background-color: $background !important;
+  }
+
+  button,
+  groupbox menulist {
+    background-color: $surface-base !important;
+    color: $foreground !important;
+  }
+
+  .main-content {
+    background-color: $surface-deep !important;
+  }
+
+  .identity-color-blue {
+    --identity-tab-color: #{$blue} !important;
+    --identity-icon-color: #{$blue} !important;
+  }
+
+  .identity-color-turquoise {
+    --identity-tab-color: #{$cyan} !important;
+    --identity-icon-color: #{$cyan} !important;
+  }
+
+  .identity-color-green {
+    --identity-tab-color: #{$green} !important;
+    --identity-icon-color: #{$green} !important;
+  }
+
+  .identity-color-yellow {
+    --identity-tab-color: #{$yellow} !important;
+    --identity-icon-color: #{$yellow} !important;
+  }
+
+  .identity-color-orange {
+    --identity-tab-color: #{$yellow} !important;
+    --identity-icon-color: #{$yellow} !important;
+  }
+
+  .identity-color-red {
+    --identity-tab-color: #{$red} !important;
+    --identity-icon-color: #{$red} !important;
+  }
+
+  .identity-color-pink {
+    --identity-tab-color: #{$magenta} !important;
+    --identity-icon-color: #{$magenta} !important;
+  }
+
+  .identity-color-purple {
+    --identity-tab-color: #{$bright-magenta} !important;
+    --identity-icon-color: #{$bright-magenta} !important;
+  }
+}
+
+/* Variables and styles specific to about:addons */
+@-moz-document url-prefix("about:addons") {
+  :root {
+    --zen-dark-color-mix-base: #{$surface-subtle} !important;
+    --background-color-box: #{$background} !important;
+  }
+}
+
+/* Variables and styles specific to about:protections */
+@-moz-document url-prefix("about:protections") {
+  :root {
+    --zen-primary-color: #{$background} !important;
+    --social-color: #{$magenta} !important;
+    --coockie-color: #{$accent} !important;
+    --fingerprinter-color: #{$yellow} !important;
+    --cryptominer-color: #{$bright-magenta} !important;
+    --tracker-color: #{$green} !important;
+    --in-content-primary-button-background-hover: #{$surface-strong} !important;
+    --in-content-primary-button-text-color-hover: #{$foreground} !important;
+    --in-content-primary-button-background: #{$surface-strong} !important;
+    --in-content-primary-button-text-color: #{$foreground} !important;
+  }
+
+  .card {
+    background-color: $surface-base !important;
+  }
+}
+
+::selection {
+  background-color: $surface-base !important;
+  color: $foreground !important;
+}

@@ -129,23 +129,6 @@
         "type": "github"
       }
     },
-    "catppuccin-zen": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1777343218,
-        "narHash": "sha256-1lov91U7RMSli0OvgzSrJFK8MUwhLP5RhT1rSmL35dg=",
-        "owner": "gkze",
-        "repo": "zen-browser",
-        "rev": "bd715b48754829c5acb2b36a20e68fd022d36b60",
-        "type": "github"
-      },
-      "original": {
-        "owner": "gkze",
-        "ref": "fix/frappe-zen-twilight-acrylic-gap",
-        "repo": "zen-browser",
-        "type": "github"
-      }
-    },
     "commit-lsp": {
       "inputs": {
         "naersk": "naersk",
@@ -921,7 +904,6 @@
         "catppuccin-fish": "catppuccin-fish",
         "catppuccin-vimium": "catppuccin-vimium",
         "catppuccin-yazi": "catppuccin-yazi",
-        "catppuccin-zen": "catppuccin-zen",
         "commit-lsp": "commit-lsp",
         "dod-shell": "dod-shell",
         "home-manager": "home-manager",

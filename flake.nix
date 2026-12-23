@@ -16,6 +16,7 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+    nixpkgs-llama.url = "github:nixos/nixpkgs/nixpkgs-unstable";
 
     nur = {
       url = "github:nix-community/NUR";
@@ -72,14 +73,6 @@
     commit-lsp = {
       url = "github:dod-101/commit-lsp/";
       inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    # catppuccin inputs
-    catppuccin-zen = {
-      # HACK: temp until https://github.com/catppuccin/zen-browser/pull/75
-      url = "github:gkze/zen-browser/fix/frappe-zen-twilight-acrylic-gap";
-      # url = "github:catppuccin/zen-browser";
-      flake = false;
     };
 
     catppuccin-btop = {

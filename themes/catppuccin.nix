@@ -16,7 +16,6 @@ in
     #   - vimium (https://github.com/catppuccin/vimium)
     theme =
       let
-        zen = inputs.catppuccin-zen;
         btop_ = inputs.catppuccin-btop;
         discord_ = inputs.catppuccin-discord;
         fish_ = inputs.catppuccin-fish;
@@ -48,17 +47,6 @@ in
               inkscape $out/line.svg -w 1000 -b \${config.theme.color.background} -o $out/line.png;
               inkscape ${../resources/hypr/profile.svg} -w 600 -b \${config.theme.color.background} -o $out/profile.png;
             '';
-
-        ignoreCssPreference =
-          path:
-          lib.strings.concatLines [
-            (builtins.readFile path)
-            (builtins.replaceStrings
-              [ "@media (prefers-color-scheme: dark) {" ]
-              [ "@media (prefers-color-scheme: light) {" ]
-              (builtins.readFile path)
-            )
-          ];
 
         fishThemeToVars =
           contents:
@@ -281,14 +269,15 @@ in
         discord.theme = builtins.readFile (discord_ + "/themes/${flavour}.theme.css");
 
         zen-browser = {
-          userChrome = ignoreCssPreference (
-            zen + "/themes/${capitalize flavour}/${capitalize accent}/userChrome.css"
-          );
-          userContent = ignoreCssPreference (
-            zen + "/themes/${capitalize flavour}/${capitalize accent}/userContent.css"
-          );
-          zen-logo.source =
-            zen + "/themes/${capitalize flavour}/${capitalize accent}/zen-logo-${flavour}.svg";
+          scssVariables = {
+            accent = color.extras.accent;
+            surface = {
+              deep = color.extras.crust;
+              subtle = color.extras.mantle;
+              base = color.extras.surface0;
+              strong = color.extras.surface1;
+            };
+          };
           darkreader-theme = {
             "darkSchemeBackgroundColor" = color.extras.base;
             "darkSchemeTextColor" = color.extras.text;

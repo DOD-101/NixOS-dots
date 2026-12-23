@@ -343,8 +343,6 @@
         + "/extras/discord/tokyonight_night.css";
 
       zen-browser = {
-        userChrome.text = "";
-        userContent.text = "";
         zen-logo.text = "";
       };
 

@@ -10,6 +10,12 @@ let
   zenBranch = "beta";
   cfg = config.zen-config;
   theme = config.theme.zen-browser;
+
+  renderScss =
+    name: scss:
+    pkgs.runCommand "zen-browser-${name}.css" { nativeBuildInputs = [ pkgs.dart-sass ]; } ''
+      sass --no-source-map --style=expanded ${pkgs.writeText "zen-browser-${name}.scss" scss} $out
+    '';
 in
 {
   imports = [
@@ -228,8 +234,8 @@ in
             };
           };
 
-          userChrome = theme.userChrome;
-          userContent = theme.userContent;
+          userChrome = renderScss "userChrome" theme.userChrome;
+          userContent = renderScss "userContent" theme.userContent;
 
           search = {
             force = true;
@@ -348,11 +354,5 @@ in
           zen-${zenBranch} $@ 2>/dev/null & disown
         '')
       ];
-
-      xdg.configFile."zen/default/chrome/zen-logo.svg" =
-        let
-          logo = config.theme.zen-browser.zen-logo;
-        in
-        lib.mkIf (logo != null) logo;
     };
 }

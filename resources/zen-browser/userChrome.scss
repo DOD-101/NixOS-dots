@@ -1,0 +1,157 @@
+$accent: $blue !default;
+$surface-deep: $black !default;
+$surface-subtle: $black !default;
+$surface-base: $black !default;
+$surface-strong: $bright-black !default;
+
+:root {
+  --zen-colors-primary: #{$surface-base} !important;
+  --zen-primary-color: #{$accent} !important;
+  --zen-colors-secondary: #{$surface-base} !important;
+  --zen-colors-tertiary: #{$surface-subtle} !important;
+  --zen-colors-border: #{$accent} !important;
+  --toolbarbutton-icon-fill: #{$accent} !important;
+  --lwt-text-color: #{$foreground} !important;
+  --toolbar-field-color: #{$foreground} !important;
+  --tab-selected-textcolor: #{$foreground} !important;
+  --toolbar-field-focus-color: #{$foreground} !important;
+  --toolbar-color: #{$foreground} !important;
+  --newtab-text-primary-color: #{$foreground} !important;
+  --arrowpanel-color: #{$foreground} !important;
+  --arrowpanel-background: #{$background} !important;
+  --sidebar-text-color: #{$foreground} !important;
+  --lwt-sidebar-text-color: #{$foreground} !important;
+  --lwt-sidebar-background-color: #{$surface-deep} !important;
+  --toolbar-bgcolor: #{$surface-base} !important;
+  --newtab-background-color: #{$background} !important;
+  --zen-themed-toolbar-bg: #{$surface-subtle} !important;
+  --zen-main-browser-background: #{$surface-subtle} !important;
+  --toolbox-bgcolor-inactive: #{$surface-subtle} !important;
+  --zen-themed-toolbar-bg-transparent: #{$surface-subtle} !important;
+}
+
+zen-workspace {
+  --toolbox-textcolor: #{$foreground} !important;
+}
+
+#permissions-granted-icon {
+  color: $foreground !important;
+}
+
+#historySwipeAnimationPreviousArrow,#historySwipeAnimationNextArrow {
+  --swipe-nav-icon-primary-color: #{$accent} !important;
+  --swipe-nav-icon-accent-color: #{$background} !important;
+}
+
+#sidebar-box {
+  background-color: $background !important;
+}
+
+.sidebar-placesTree {
+  background-color: $background !important;
+}
+
+#zen-workspaces-button {
+  background-color: $background !important;
+}
+
+.urlbar-background {
+  background-color: $background !important;
+}
+
+.content-shortcuts {
+  background-color: $background !important;
+  border-color: $accent !important;
+}
+
+.urlbarView-url {
+  color: $accent !important;
+}
+
+#urlbar-input::selection {
+  background-color: $accent !important;
+  color: $background !important;
+}
+
+#zenEditBookmarkPanelFaviconContainer {
+  background-color: $surface-deep !important;
+}
+
+#zen-media-controls-toolbar {
+  & #zen-media-progress-bar {
+    &::-moz-range-track {
+      background-color: $surface-base !important;
+    }
+  }
+}
+
+toolbar .toolbarbutton-1 {
+  &:not([disabled]) {
+    &:is([open], [checked])
+      > :is(
+        .toolbarbutton-icon,
+        .toolbarbutton-text,
+        .toolbarbutton-badge-stack
+      ) {
+      fill: $surface-deep;
+    }
+  }
+}
+
+.identity-color-blue {
+  --identity-tab-color: #{$blue} !important;
+  --identity-icon-color: #{$blue} !important;
+}
+
+.identity-color-turquoise {
+  --identity-tab-color: #{$cyan} !important;
+  --identity-icon-color: #{$cyan} !important;
+}
+
+.identity-color-green {
+  --identity-tab-color: #{$green} !important;
+  --identity-icon-color: #{$green} !important;
+}
+
+.identity-color-yellow {
+  --identity-tab-color: #{$yellow} !important;
+  --identity-icon-color: #{$yellow} !important;
+}
+
+.identity-color-orange {
+  --identity-tab-color: #{$yellow} !important;
+  --identity-icon-color: #{$yellow} !important;
+}
+
+.identity-color-red {
+  --identity-tab-color: #{$red} !important;
+  --identity-icon-color: #{$red} !important;
+}
+
+.identity-color-pink {
+  --identity-tab-color: #{$magenta} !important;
+  --identity-icon-color: #{$magenta} !important;
+}
+
+.identity-color-purple {
+  --identity-tab-color: #{$bright-magenta} !important;
+  --identity-icon-color: #{$bright-magenta} !important;
+}
+
+#zen-toolbar-background {
+  --zen-main-browser-background-toolbar: #{$surface-subtle} !important;
+}
+
+#commonDialog {
+  background-color: $background !important;
+}
+
+#zen-browser-background {
+  --zen-main-browser-background: #{$surface-subtle} !important;
+}
+
+menu,
+menuitem,
+menupopup {
+  color: $foreground !important;
+}
