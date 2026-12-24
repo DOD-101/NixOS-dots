@@ -48,6 +48,18 @@ in
               inkscape ${../resources/hypr/profile.svg} -w 600 -b \${config.theme.color.background} -o $out/profile.png;
             '';
 
+        qBittorentTheme =
+          pkgs.runCommand "catppuccin-qbittorrent-theme"
+            {
+              nativeBuildInputs = [
+                (lib.getDev pkgs.qt5.qtbase)
+              ];
+            }
+            ''
+              mkdir -p $out
+              rcc -binary ${inputs.catppuccin-qbittorrent}/src/catppuccin-${flavour}/resources.qrc -o $out/catppuccin-${flavour}.qbtheme
+            '';
+
         fishThemeToVars =
           contents:
           builtins.filter (line: !(lib.hasPrefix "#" line || line == "")) (
@@ -259,6 +271,8 @@ in
         };
 
         btop.theme = builtins.readFile "${btop_}/themes/catppuccin_${flavour}.theme";
+
+        qBittorent.theme.source = qBittorentTheme + "/catppuccin-${flavour}.qbtheme";
 
         fish.theme = fishThemeToVars (
           builtins.readFile (fish_ + "/themes/static/catppuccin-${flavour}.theme")

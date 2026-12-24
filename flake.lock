@@ -97,6 +97,22 @@
         "type": "github"
       }
     },
+    "catppuccin-qbittorrent": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1745275081,
+        "narHash": "sha256-xNWqHJHGiiYRlpIAGi7kVCylJID5G8If8Ur2Gnd2DgU=",
+        "owner": "catppuccin",
+        "repo": "qbittorrent",
+        "rev": "fd2b86e353bfaad704f5f124cdf620fae75dad42",
+        "type": "github"
+      },
+      "original": {
+        "owner": "catppuccin",
+        "repo": "qbittorrent",
+        "type": "github"
+      }
+    },
     "catppuccin-vimium": {
       "flake": false,
       "locked": {
@@ -902,6 +918,7 @@
         "catppuccin-btop": "catppuccin-btop",
         "catppuccin-discord": "catppuccin-discord",
         "catppuccin-fish": "catppuccin-fish",
+        "catppuccin-qbittorrent": "catppuccin-qbittorrent",
         "catppuccin-vimium": "catppuccin-vimium",
         "catppuccin-yazi": "catppuccin-yazi",
         "commit-lsp": "commit-lsp",

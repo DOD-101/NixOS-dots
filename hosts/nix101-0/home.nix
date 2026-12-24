@@ -17,6 +17,7 @@ let
     "mime"
     "mpv"
     "office"
+    "qbittorrent"
     "spotify-player"
     "swayimg"
     "vesktop"
@@ -88,7 +89,6 @@ modules
     gimp
     heroic
     inkscape
-    qbittorrent
     signal-desktop
     tor-browser
     unzip

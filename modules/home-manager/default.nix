@@ -14,6 +14,7 @@
     ./mime.nix
     ./mpv.nix
     ./office.nix
+    ./qbittorrent.nix
     ./spotify-player.nix
     ./swayimg.nix
     ./syncthing.nix

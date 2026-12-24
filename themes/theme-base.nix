@@ -235,6 +235,8 @@ in
 
     btop.theme = lib.mkOption { type = lib.types.str; };
 
+    qBittorent.theme = mkFileOption { };
+
     zsh.theme = lib.mkOption {
       type = lib.types.str;
       default = "";

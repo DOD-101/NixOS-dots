@@ -99,6 +99,11 @@
       url = "github:catppuccin/yazi";
       flake = false;
     };
+
+    catppuccin-qbittorrent = {
+      url = "github:catppuccin/qbittorrent";
+      flake = false;
+    };
   };
 
   outputs =
@@ -174,5 +179,4 @@
         };
       };
     };
-
 }
