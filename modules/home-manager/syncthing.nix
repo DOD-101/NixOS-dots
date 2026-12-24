@@ -8,9 +8,15 @@ let
   cfg = config.syncthing-config;
 
   folders = {
-    main = "${config.home.homeDirectory}/Sync";
-    backgroundImgs = "${config.home.homeDirectory}/.background-images";
-    school = "${config.home.homeDirectory}/Data/School-Schule";
+    main = {
+      path = "${config.home.homeDirectory}/Sync";
+      ignore = ''
+        .obsidian
+        .trash
+      '';
+    };
+    backgroundImgs.path = "${config.home.homeDirectory}/.background-images";
+    school.path = "${config.home.homeDirectory}/Data/School-Schule";
   };
 in
 {
@@ -33,7 +39,7 @@ in
           };
         };
       in
-      builtins.mapAttrs (_: v: (mkFolderOption v)) folders;
+      builtins.mapAttrs (_: v: (mkFolderOption v.path)) folders;
   };
 
   config = lib.mkIf config.syncthing-config.enable {
@@ -47,7 +53,7 @@ in
         folders = builtins.mapAttrs (
           k: v:
           lib.optionalAttrs v.enable {
-            path = folders.${k};
+            path = folders.${k}.path;
             devices = v.devices;
           }
         ) (lib.attrsets.filterAttrs (k: v: v.enable) cfg.folders);
@@ -82,12 +88,24 @@ in
     };
 
     # create folder markers
-    home.file = builtins.mapAttrs (
-      k: v:
-      lib.optionalAttrs v.enable {
-        target = builtins.toPath folders.${k} + "/.stfolder";
-        text = "";
-      }
-    ) (lib.attrsets.filterAttrs (k: v: v.enable) cfg.folders);
+    home.file = lib.mkMerge (
+      lib.mapAttrsToList (
+        k: v:
+        let
+          folder = folders.${k};
+        in
+        {
+          "${k}-stfolder" = {
+            target = "${folder.path}/.stfolder";
+            text = "";
+          };
+
+          "${k}-stignore" = {
+            target = "${folder.path}/.stignore";
+            text = if folder ? ignore then folder.ignore else "";
+          };
+        }
+      ) (lib.attrsets.filterAttrs (k: v: v.enable) cfg.folders)
+    );
   };
 }
