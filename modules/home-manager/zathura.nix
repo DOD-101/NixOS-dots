@@ -28,7 +28,7 @@ common.mkSimpleConfigModule "zathura" {
       statusbar-bg = config.theme.color.background;
       statusbar-fg = config.theme.color.foreground;
       highlight-color = "rgba(${config.theme.rgbColor.yellow}, 0.5)";
-      highlight-active-color = config.theme.color.green;
+      highlight-active-color = "rgba(${config.theme.rgbColor.green}, 0.5)";
       default-bg = config.theme.color.background;
       default-fg = config.theme.color.foreground;
       render-loading = "true";
