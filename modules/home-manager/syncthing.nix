@@ -76,8 +76,8 @@ in
           );
         options = {
           localAnnounceEnabled = true;
+          urAccepted = -1;
         };
-
       } cfg.settings;
     };
 
