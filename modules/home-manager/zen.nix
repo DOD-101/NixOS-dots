@@ -204,13 +204,11 @@ in
           spacesForce = true;
           spaces = {
             "Default" = {
-              id = "14d15d3e-b1d5-44dc-b8c2-daf59e3b7d12";
               icon = "🚀";
               position = 1000;
               container = containers.General.id;
             };
             "School" = {
-              id = "b8de8bcb-21a0-4416-b763-6691cbc9b9a6";
               icon = "📖";
               position = 2000;
               container = containers.General.id;
@@ -219,14 +217,12 @@ in
           pinsForce = true;
           pins = {
             "mail" = {
-              id = "c884e045-d180-404d-9883-0fb2eb3dc2b7";
               container = containers.General.id;
               url = "https://mail.proton.me";
               isEssential = true;
               position = 101;
             };
             "open-webui" = lib.mkIf osConfig.services.open-webui.enable {
-              id = "9cd553a6-ef77-4ad6-80f0-61e9ccc5aba4";
               url = "http://localhost:${toString osConfig.services.open-webui.port}/";
               container = containers.General.id;
               isEssential = true;
